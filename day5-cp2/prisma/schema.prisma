@@ -1,0 +1,18 @@
+model User {
+id Int @id @default(autoincrement())
+email String @unique
+password String
+name String
+role String @default("supplier")
+products Product[]
+}
+
+
+model Product {
+id Int @id @default(autoincrement())
+name String
+description String?
+price Float
+supplierId Int
+supplier User @relation(fields: [supplierId], references: [id])
+}

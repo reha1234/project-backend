@@ -36,7 +36,8 @@ export const createUser = async (req: Request, res: Response) => {
       data: { name, email },
     });
     res.status(201).json(user);
-  } catch (error) {
+  } catch (error: any) {
+    console.error("❌ Error saat membuat post:", error);
     res.status(500).json({ error: "Gagal membuat user" });
   }
 };
@@ -51,7 +52,8 @@ export const updateUser = async (req: Request, res: Response) => {
       data: { name, email },
     });
     res.json(user);
-  } catch (error) {
+  } catch (error: any) {
+    console.error("❌ Error saat membuat post:", error);
     res.status(500).json({ error: "Gagal memperbarui user" });
   }
 };

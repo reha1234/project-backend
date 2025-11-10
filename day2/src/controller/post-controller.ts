@@ -37,7 +37,7 @@ export const createPost = async (req: Request, res: Response) => {
     });
     res.status(201).json(post);
   } catch (error) {
-    res.status(500).json({ error: "Gagal membuat post" });
+    res.status(500).json({ error: "Gagal membuat produk" });
   }
 };
 

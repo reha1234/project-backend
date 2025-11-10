@@ -1,7 +1,7 @@
 import { Request, Response } from "express";
 import { prisma } from "../connection/client";
 
-// ✅ Ambil semua produk
+// Ambil semua produk
 export const getProducts = async (req: Request, res: Response) => {
   try {
     const products = await prisma.product.findMany();
@@ -11,7 +11,7 @@ export const getProducts = async (req: Request, res: Response) => {
   }
 };
 
-// ✅ Ambil satu produk berdasarkan ID
+//  Ambil satu produk berdasarkan ID
 export const getProduct = async (req: Request, res: Response) => {
   try {
     const id = parseInt(req.params.id);
@@ -27,7 +27,7 @@ export const getProduct = async (req: Request, res: Response) => {
   }
 };
 
-// ✅ Buat produk baru
+//  Buat produk baru
 export const createProduct = async (req: Request, res: Response) => {
   try {
     const { name, price } = req.body;
@@ -40,7 +40,7 @@ export const createProduct = async (req: Request, res: Response) => {
   }
 };
 
-// ✅ Update produk berdasarkan ID
+//  Update produk berdasarkan ID
 export const updateProduct = async (req: Request, res: Response) => {
   try {
     const id = parseInt(req.params.id);
@@ -57,7 +57,7 @@ export const updateProduct = async (req: Request, res: Response) => {
   }
 };
 
-// ✅ Hapus produk berdasarkan ID
+//  Hapus produk berdasarkan ID
 export const deleteProduct = async (req: Request, res: Response) => {
   try {
     const id = parseInt(req.params.id);

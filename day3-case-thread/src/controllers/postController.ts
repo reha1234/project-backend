@@ -1,7 +1,6 @@
 import { Request, Response } from "express";
-import prisma from "../prisma/client"; // pastikan path prisma client kamu sesuai
+import prisma from "../prisma/client";
 
-// ✅ 1. Get Posts with optional filtering by category
 export const getPosts = async (req: Request, res: Response) => {
   try {
     const { category } = req.query;
@@ -29,7 +28,7 @@ export const getPosts = async (req: Request, res: Response) => {
   }
 };
 
-// ✅ 2. Get Comments per Post with Pagination
+// Pagination
 export const getCommentsByPost = async (req: Request, res: Response) => {
   try {
     const { id } = req.params;
@@ -53,7 +52,7 @@ export const getCommentsByPost = async (req: Request, res: Response) => {
   }
 };
 
-// ✅ 3. Grouping: Jumlah komentar per Post + optional filter
+// Grouping
 export const getCommentsSummary = async (req: Request, res: Response) => {
   try {
     const { minComments = "0", limit = "10", offset = "0" } = req.query;
@@ -73,7 +72,7 @@ export const getCommentsSummary = async (req: Request, res: Response) => {
       },
     });
 
-    // ambil data post terkait
+    // ambil data
     const detailed = await Promise.all(
       summary.map(async (s) => {
         const post = await prisma.post.findUnique({ where: { id: s.postId } });

@@ -1,6 +1,6 @@
 import express from "express";
 import supplierRoutes from "./routes/supplierRoutes";
-import { errorHandler } from "./middleware/errorHandler";
+import { errorHandler } from "./middleware/erorHandler";
 
 const app = express();
 

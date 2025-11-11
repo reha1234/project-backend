@@ -19,6 +19,6 @@ async function main() {
 }
 
 main()
-  .then(() => console.log("✅ Seed data berhasil"))
+  .then(() => console.log("Seed data berhasil"))
   .catch((e) => console.error(e))
   .finally(() => prisma.$disconnect());

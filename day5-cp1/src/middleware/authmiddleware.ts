@@ -12,14 +12,22 @@ export const authMiddleware = (
   res: Response,
   next: NextFunction
 ) => {
-  const token = req.headers.authorization?.split(" ")[1];
+  const authHeader = req.headers.authorization;
+  console.log("Authorization Header:", authHeader);
+  const token = authHeader?.split(" ")[1];
+  console.log("Extracted Token:", token);
+
   if (!token) return res.status(401).json({ message: "No token provided" });
 
   try {
+    console.log("JWT_SECRET from env:", process.env.JWT_SECRET);
+
     const decoded = jwt.verify(token, process.env.JWT_SECRET || "secret_key");
+    console.log("Decoded Token:", decoded);
     req.user = decoded;
     next();
-  } catch {
+  } catch (err) {
+    console.error("JWT Error:", err);
     res.status(403).json({ message: "Invalid token" });
   }
 };

@@ -3,7 +3,7 @@ import {
   register,
   login,
   resetPasswordToken,
-} from "../controllers/authController";
+} from "../controller/authController";
 
 const router = Router();
 
